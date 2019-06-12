@@ -22,3 +22,5 @@ import { HttpConfigLoaderModule } from '@dagonmetric/ng-config/http-loader';
 })
 export class AppModule { }
 ```
+
+See [ConfigModule](https://github.com/DagonMetric/ng-config/blob/master/modules/ng-config/src/config.module.ts) source file to learn more about implementation.
