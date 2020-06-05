@@ -2,7 +2,7 @@ The `NGMODULE` for providing `ConfigService` and `ConfigPipe`. Call `init` metho
 
 ```typescript
 export class ConfigModule {
-  static init(options: ConfigOptions): ModuleWithProviders
+  static init(options: ConfigOptions = {}): ModuleWithProviders
 }
 ```
 
@@ -10,14 +10,16 @@ export class ConfigModule {
 
 ```typescript
 import { ConfigModule } from '@dagonmetric/ng-config';
-import { HttpConfigLoaderModule } from '@dagonmetric/ng-config/http-loader';
 
 @NgModule({
   imports: [
     // Other module imports
 
     // ng-config module
-    ConfigModule.init({ debug: true })
+    ConfigModule.init({
+      debug: true,
+      optionsSuffix: 'Options'
+    })
   ]
 })
 export class AppModule { }
