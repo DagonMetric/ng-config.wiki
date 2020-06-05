@@ -1,6 +1,6 @@
 # Configuration Service for Angular
 
-The `ng-config` is a configuration service for Angular applications with flexible and extendable config loaders.
+The `ng-config` is a configuration and options service for Angular applications with flexible and extendable config providers.
 
 ## Get Started
 
@@ -18,13 +18,13 @@ or yarn
 yarn add @dagonmetric/ng-config
 ```
 
-### Module Setup (app.module.ts)
+### Module Setup
 
 The following code is a simple module setup.
 
 ```typescript
 import { ConfigModule } from '@dagonmetric/ng-config';
-import { HttpConfigLoaderModule } from '@dagonmetric/ng-config/http-loader';
+import { HttpConfigProviderModule } from '@dagonmetric/ng-config/http-config-provider';
 
 @NgModule({
   imports: [
@@ -32,7 +32,7 @@ import { HttpConfigLoaderModule } from '@dagonmetric/ng-config/http-loader';
 
     // ng-config module
     ConfigModule.init(),
-    HttpConfigLoaderModule.withOptions({
+    HttpConfigProviderModule.withOptions({
         endpoint: '/appsettings.json'
     })
   ]
@@ -40,20 +40,37 @@ import { HttpConfigLoaderModule } from '@dagonmetric/ng-config/http-loader';
 export class AppModule { }
 ```
 
-### Usage (app.component.ts)
+### Usage
 
 ```typescript
 import { Component } from '@angular/core';
 
 import { ConfigService } from '@dagonmetric/ng-config';
 
+export class IdentityOptions {
+  popupRedirectUri = ';
+  automaticSilentRenew = true;
+}
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html'
 })
 export class AppComponent {
-  constructor(private readonly _configService: ConfigService) {
-    const configValue = this._configService.getValue<string>('key1'));
+  constructor(private readonly configService: ConfigService) {
+    // Get with key
+    const configValue = this.configService.getValue('key1'));
+    console.log('configValue: ', configValue);
+
+    // Get with options class
+    const identityOptions = this.configService.map(IdentityOptions));
+    console.log('identityOptions: ', identityOptions);
+
+    // Change detection
+    this.configService.valueChanges.subscribe(()=> {
+      const lastestOptions = this.configService.map(IdentityOptions));
+      console.log('lastestOptions: ', lastestOptions);
+    });
   }
 }
 ```

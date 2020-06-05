@@ -17,7 +17,7 @@ import { HttpConfigLoaderModule } from '@dagonmetric/ng-config/http-loader';
     // Other module imports
 
     // ng-config module
-    ConfigModule.init({ trace: true })
+    ConfigModule.init({ debug: true })
   ]
 })
 export class AppModule { }
