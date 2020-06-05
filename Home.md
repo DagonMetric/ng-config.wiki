@@ -1,6 +1,6 @@
-# Configuration Service for Angular
+# Configuration & Options Service for Angular
 
-The `ng-config` is a configuration and options service for Angular applications with flexible and extendable config providers.
+The `ng-config` is a configuration and options service for Angular applications with flexible api and extendable config providers.
 
 ## Get Started
 
