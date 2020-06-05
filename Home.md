@@ -8,19 +8,17 @@ The `ng-config` is a configuration and options service for Angular applications 
 
 npm
 
-```shell
+```bash
 npm install @dagonmetric/ng-config
 ```
 
 or yarn
 
-```shell
+```bash
 yarn add @dagonmetric/ng-config
 ```
 
 ### Module Setup
-
-The following code is a simple module setup.
 
 ```typescript
 import { ConfigModule } from '@dagonmetric/ng-config';
