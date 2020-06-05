@@ -78,5 +78,4 @@ export class AppComponent {
 * [Configuring ConfigModule](https://github.com/DagonMetric/ng-config/wiki/ConfigModule)
 * [Exploring ConfigService API](https://github.com/DagonMetric/ng-config/wiki/ConfigService)
 * [Using ConfigPipe](https://github.com/DagonMetric/ng-config/wiki/ConfigPipe)
-* [Using StaticConfigLoaderModule](https://github.com/DagonMetric/ng-config/wiki/StaticConfigLoaderModule)
-* [Using HttpConfigLoaderModule](https://github.com/DagonMetric/ng-config/wiki/HttpConfigLoaderModule)
+* [Using HttpConfigProviderModule](https://github.com/DagonMetric/ng-config/wiki/HttpConfigProviderModule)
