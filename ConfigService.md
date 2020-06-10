@@ -29,17 +29,17 @@ export class ConfigService {
   getValue(key: string): ConfigValue;
 
   /**
-   * Call thi method to map loaded configuration values to the instance of options class type.
-   * @param optionsClass The options class type to be mapped.
-   */
-  mapType<T>(optionsClass: new () => T): T;
-
-  /**
    *  Call thi method to map loaded configuration values to the options object.
    * @param key The string key.
    * @param optionsObj The options object to be mapped with configuration values.
    */
   mapObject<T>(key: string, optionsObj: T): T;
+
+  /**
+   * Call thi method to map loaded configuration values to the instance of options class type.
+   * @param optionsClass The options class type to be mapped.
+   */
+  mapType<T>(optionsClass: new () => T): T;
 }
 ```
 
@@ -51,7 +51,7 @@ import { Component } from '@angular/core';
 import { ConfigService } from '@dagonmetric/ng-config';
 
 export class IdentityOptions {
-  popupRedirectUri = ';
+  popupRedirectUri = '';
   automaticSilentRenew = true;
 }
 
