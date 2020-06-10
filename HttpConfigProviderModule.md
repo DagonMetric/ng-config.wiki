@@ -4,6 +4,10 @@ The `NGMODULE` for providing `HttpConfigProvider`.
 
 ```typescript
 export class HttpConfigProviderModule {
+  /**
+   * Call this method to provide options for configuring the `HttpConfigProvider`.
+   * @param options An option object for `HttpConfigProvider`.
+   */
   static configure(options: HttpConfigProviderOptions): ModuleWithProviders<HttpConfigProviderModule>
 }
 ```
