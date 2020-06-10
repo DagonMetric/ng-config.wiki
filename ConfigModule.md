@@ -9,7 +9,7 @@ export class ConfigModule {
    * @param loadOnStartUp If `true` configuration values are loaded at app starts. Default is `true`.
    * @param options Option object for `ConfigService`.
    */
-  static configure(loadOnStartUp: boolean = true, options: ConfigOptions = {}): ModuleWithProviders<ConfigModule>
+  static configure(loadOnStartUp: boolean = true, options: ConfigOptions = {}): ModuleWithProviders<ConfigModule>;
 }
 ```
 
