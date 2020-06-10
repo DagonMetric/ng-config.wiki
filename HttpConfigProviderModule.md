@@ -1,8 +1,10 @@
 The `NGMODULE` for providing `HttpConfigProvider`.
 
+### API Overview
+
 ```typescript
 export class HttpConfigProviderModule {
-  static withOptions(options: HttpConfigProviderOptions): ModuleWithProviders
+  static configure(options: HttpConfigProviderOptions): ModuleWithProviders<HttpConfigProviderModule>
 }
 ```
 
@@ -16,10 +18,10 @@ import { HttpConfigProviderModule } from '@dagonmetric/ng-config/http-config-pro
   imports: [
     // Other module imports
 
-    // ng-config
-    ConfigModule.init(),
-    HttpConfigProviderModule.withOptions({
-      endpoint: '/appsettings.json'
+    // ng-config modules
+    ConfigModule.configure(),
+    HttpConfigProviderModule.configure({
+        endpoint: '/api/v1/configuration'
     })
   ]
 })
