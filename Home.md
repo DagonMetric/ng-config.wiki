@@ -18,7 +18,9 @@ or yarn
 yarn add @dagonmetric/ng-config
 ```
 
-### Module Setup
+Latest npm package is [![npm version](https://img.shields.io/npm/v/@dagonmetric/ng-config.svg)](https://www.npmjs.com/package/@dagonmetric/ng-config)
+
+### Module Setup (app.module.ts)
 
 ```typescript
 import { ConfigModule } from '@dagonmetric/ng-config';
@@ -28,15 +30,21 @@ import { HttpConfigProviderModule } from '@dagonmetric/ng-config/http-config-pro
   imports: [
     // Other module imports
 
-    // ng-config module
-    ConfigModule.init(),
-    HttpConfigProviderModule.withOptions({
-        endpoint: '/appsettings.json'
-    })
+    // ng-config modules
+    ConfigModule.configure(true, {
+      debug: true,
+      optionsSuffix: 'Options'
+    }),
+    HttpConfigProviderModule.configure({
+        endpoint: '/api/v1/configuration'
+    }),
+    // And additional config provider imports...
   ]
 })
 export class AppModule { }
 ```
+
+Edit [app.module.ts in stackblitz](https://stackblitz.com/github/dagonmetric/ng-config/tree/master/samples/demo-app?file=src%2Fapp%2Fapp.module.ts)
 
 ### Usage
 
@@ -45,9 +53,11 @@ import { Component } from '@angular/core';
 
 import { ConfigService } from '@dagonmetric/ng-config';
 
-export class IdentityOptions {
-  popupRedirectUri = ';
-  automaticSilentRenew = true;
+export class AppOptions {
+  name = '';
+  lang = '';
+  logEnabled = false;
+  logLevel = 0;
 }
 
 @Component({
@@ -58,24 +68,29 @@ export class AppComponent {
   constructor(private readonly configService: ConfigService) {
     // Get with key
     const configValue = this.configService.getValue('key1'));
-    console.log('configValue: ', configValue);
+    console.log('value: ', configValue);
 
     // Get with options class
-    const identityOptions = this.configService.map(IdentityOptions));
-    console.log('identityOptions: ', identityOptions);
+    const appOptions = this.configService.mapType(AppOptions));
+    console.log('appOptions: ', JSON.stringify(appOptions));
 
-    // Change detection
-    this.configService.valueChanges.subscribe(()=> {
-      const lastestOptions = this.configService.map(IdentityOptions));
-      console.log('lastestOptions: ', lastestOptions);
+    // Configuration value change detection
+    this.configService.valueChanges.subscribe(() => {
+      const latestValue = this.configService.getValue('key1'));
+      console.log('latest value: ', latestValue);
+
+      const lastestOptions = this.configService.mapType(AppOptions));
+      console.log('lastest appOptions: ', lastestOptions);
     });
   }
 }
 ```
+
+Edit [app.component.ts in stackblitz](https://stackblitz.com/github/dagonmetric/ng-config/tree/master/samples/demo-app?file=src%2Fapp%2Fapp.component.ts)
 
 ## More Topics
 
 * [Configuring ConfigModule](https://github.com/DagonMetric/ng-config/wiki/ConfigModule)
 * [Exploring ConfigService API](https://github.com/DagonMetric/ng-config/wiki/ConfigService)
 * [Using ConfigPipe](https://github.com/DagonMetric/ng-config/wiki/ConfigPipe)
-* [Using HttpConfigProviderModule](https://github.com/DagonMetric/ng-config/wiki/HttpConfigProviderModule)
+* [ConfigModule HttpConfigProviderModule](https://github.com/DagonMetric/ng-config/wiki/HttpConfigProviderModule)
