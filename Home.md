@@ -92,5 +92,4 @@ Edit [app.component.ts in stackblitz](https://stackblitz.com/github/dagonmetric/
 
 * [Configuring ConfigModule](https://github.com/DagonMetric/ng-config/wiki/ConfigModule)
 * [Exploring ConfigService API](https://github.com/DagonMetric/ng-config/wiki/ConfigService)
-* [Using ConfigPipe](https://github.com/DagonMetric/ng-config/wiki/ConfigPipe)
 * [ConfigModule HttpConfigProviderModule](https://github.com/DagonMetric/ng-config/wiki/HttpConfigProviderModule)
