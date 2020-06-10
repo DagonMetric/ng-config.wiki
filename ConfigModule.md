@@ -1,8 +1,15 @@
-The `NGMODULE` for providing `ConfigService` and `ConfigPipe`. Call `init` method to load configuration with `APP_INITIALIZER` factory.
+The `NGMODULE` for providing `ConfigService`. Call `configure` method to provide options for `ConfigService`.
+
+### Module Class Overview
 
 ```typescript
 export class ConfigModule {
-  static init(options: ConfigOptions = {}): ModuleWithProviders
+  /**
+   * Call this method in root module to provide options for `ConfigService`.
+   * @param loadOnStartUp If `true` configuration values are loaded at app starts. Default is `true`.
+   * @param options Option object for `ConfigService`.
+   */
+  static configure(loadOnStartUp: boolean = true, options: ConfigOptions = {}): ModuleWithProviders<ConfigModule>
 }
 ```
 
@@ -15,8 +22,8 @@ import { ConfigModule } from '@dagonmetric/ng-config';
   imports: [
     // Other module imports
 
-    // ng-config module
-    ConfigModule.init({
+    // ng-config modules
+    ConfigModule.configure(true, {
       debug: true,
       optionsSuffix: 'Options'
     })
