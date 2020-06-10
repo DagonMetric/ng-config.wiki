@@ -1,6 +1,6 @@
 The `NGMODULE` for providing `HttpConfigProvider`.
 
-### API Overview
+### Module Class Overview
 
 ```typescript
 export class HttpConfigProviderModule {
