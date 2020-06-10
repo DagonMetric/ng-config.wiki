@@ -1,48 +1,47 @@
-The core service for loading and getting configuration from configuration providers.
+The core service for loading and getting configuration value from configuration providers.
 
-### Public Methods
-
-#### load
+### ConfigService Class Overview
 
 ```typescript
-load(reload?: boolean): Observable<ConfigSection>
+@Injectable({
+  providedIn: 'root'
+})
+export class ConfigService {
+  /**
+   * Use this property to subscribe the configuration value changes event.
+   */
+  readonly valueChanges: Observable<ConfigSection>;
+
+  /**
+   * Call this method if set `loadOnStartUp` to 'false' in `ConfigModule` for ensuring configurations are fetched and activated.
+   */
+  ensureInitialized(): Observable<boolean>;
+
+  /**
+   * Call this method to reload fresh configuration values from config providers.
+   */
+  reload(): Observable<void>;
+
+  /**
+   * Call this method t get loaded config value with a given string key.
+   * @param key The string key for configuration.
+   */
+  getValue(key: string): ConfigValue;
+
+  /**
+   * Call thi method to map loaded configuration values to the instance of options class type.
+   * @param optionsClass The options class type to be mapped.
+   */
+  mapType<T>(optionsClass: new () => T): T;
+
+  /**
+   *  Call thi method to map loaded configuration values to the options object.
+   * @param key The string key.
+   * @param optionsObj The options object to be mapped with configuration values.
+   */
+  mapObject<T>(key: string, optionsObj: T): T;
+}
 ```
-
-The method to load and cache config data from config providers.
-
-#### getValue
-
-```typescript
-getValue(key: string): ConfigValue
-```
-
-The method to get config value from loaded config.
-
-#### map
-
-```typescript
-map<T>(optionsClass: new () => T): T
-```
-
-The method to map the loaded config to options class.
-
-### Public Properties
-
-#### providers
-
-```typescript
-providers(): ConfigProvider[]
-```
-
-Use this property to get the providers collection.
-
-#### valueChanges
-
-```typescript
-valueChanges: Observable<ConfigSection>
-```
-
-Use this property to subscribe the config value changes event.
 
 ### Example
 
@@ -64,25 +63,25 @@ export class AppComponent {
   constructor(private readonly configService: ConfigService) {
     // Get registered providers
     for(const provider of this.configService.providers) {
-      console.log('Provider name: ', provider.name);
+      console.log('provider name: ', provider.name);
     }
 
-    // Get with key
+    // Get with string key
     const configValue = this.configService.getValue('key1'));
-    console.log('configValue: ', configValue);
+    console.log('config value: ', configValue);
 
-    // Get with options class
-    const identityOptions = this.configService.map(IdentityOptions));
-    console.log('identityOptions: ', identityOptions);
+    // Get with options class type
+    const identityOptions = this.configService.mapType(IdentityOptions);
+    console.log('identity options: ', identityOptions);
 
     // Change detection
-    this.configService.valueChanges.subscribe(()=> {
-      const lastestOptions = this.configService.map(IdentityOptions));
-      console.log('lastestOptions: ', lastestOptions);
+    this.configService.valueChanges.subscribe(() => {
+      const lastestOptions = this.configService.mapType(IdentityOptions);
+      console.log('lastest options: ', lastestOptions);
     });
 
     // Reload the config
-    this.configService.load(true).subscribe(()=> {
+    this.configService.reload().subscribe(() => {
       console.log('Reloaded');
     });
   }
