@@ -8,6 +8,10 @@
   * [Exploring ConfigService API](https://github.com/DagonMetric/ng-config/wiki/ConfigService)  
   * [Configuring HttpConfigProviderModule](https://github.com/DagonMetric/ng-config/wiki/HttpConfigProviderModule)
 
+* Integrations
+
+  * [ng-config-firebase-remote-config](https://github.com/DagonMetric/ng-config-firebase-remote-config)
+
 * Contributing
   * [Contributing](https://github.com/DagonMetric/ng-config/blob/master/CONTRIBUTING.md)
   
