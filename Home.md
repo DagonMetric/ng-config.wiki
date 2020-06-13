@@ -88,6 +88,10 @@ export class AppComponent {
 
 Edit [app.component.ts in stackblitz](https://stackblitz.com/github/dagonmetric/ng-config/tree/master/samples/demo-app?file=src%2Fapp%2Fapp.component.ts)
 
+## Integrations
+
+* [ng-config-firebase-remote-config](https://github.com/DagonMetric/ng-config-firebase-remote-config) - Implements [ConfigProvider](https://github.com/DagonMetric/ng-config/blob/master/modules/ng-config/src/config-provider.ts) for [Firebase Remote Config](https://firebase.google.com/docs/remote-config/use-config-web)
+
 ## More Topics
 
 * [Configuring ConfigModule](https://github.com/DagonMetric/ng-config/wiki/ConfigModule)
