@@ -40,7 +40,7 @@ export class ConfigService {
   mapObject<T>(key: string, optionsObj: T): T;
 
   /**
-   *  Use this method to map loaded configuration values to the instance of options class type.
+   * Use this method to map loaded configuration values to the instance of options class.
    * @param optionsClass The options class type to be mapped.
    */
   mapType<T>(optionsClass: new () => T): T;
