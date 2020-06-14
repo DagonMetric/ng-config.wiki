@@ -6,7 +6,8 @@ The `NGMODULE` for providing `ConfigService`. Call `configure` method to provide
 export class ConfigModule {
   /**
    * Call this method in root module to provide options for `ConfigService`.
-   * @param loadOnStartUp If `true` configuration values are loaded at app starts. Default is `true`.
+   * @param loadOnStartUp If `true`, configuration values are loaded at app starts.
+   *  Default value is `true`.
    * @param options Option object for `ConfigService`.
    */
   static configure(loadOnStartUp: boolean = true, options: ConfigOptions = {}): ModuleWithProviders<ConfigModule>;
