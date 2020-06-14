@@ -9,11 +9,15 @@ The core service for loading and getting configuration value from configuration 
 export class ConfigService {
   /**
    * Use this property to subscribe the configuration value changes event.
+   * The `valueChanges` event will only be triggered when the reload() is called and
+   * the configuration value is changed.
    */
   readonly valueChanges: Observable<ConfigSection>;
 
   /**
-   * Call this method if set `loadOnStartUp` to 'false' in `ConfigModule` for ensuring configurations are fetched and activated.
+   * Call this method to ensure configurations are fetched and activated.
+   * Configuring `ConfigModule.configure()` with default options, this method will be called
+   * automatically during the app atart.
    */
   ensureInitialized(): Observable<boolean>;
 
@@ -23,20 +27,20 @@ export class ConfigService {
   reload(): Observable<void>;
 
   /**
-   * Call this method t get loaded config value with a given string key.
-   * @param key The string key for configuration.
+   * Use this method to get loaded configuration value with a given string key.
+   * @param key The config key string.
    */
   getValue(key: string): ConfigValue;
 
   /**
-   *  Call thi method to map loaded configuration values to the options object.
-   * @param key The string key.
+   * Use this method to map loaded configuration values to the options object.
+   * @param key The config key string.
    * @param optionsObj The options object to be mapped with configuration values.
    */
   mapObject<T>(key: string, optionsObj: T): T;
 
   /**
-   * Call thi method to map loaded configuration values to the instance of options class type.
+   *  Use this method to map loaded configuration values to the instance of options class type.
    * @param optionsClass The options class type to be mapped.
    */
   mapType<T>(optionsClass: new () => T): T;
@@ -74,7 +78,7 @@ export class AppComponent {
     const identityOptions = this.configService.mapType(IdentityOptions);
     console.log('identity options: ', identityOptions);
 
-    // Change detection
+    // Value change detection
     this.configService.valueChanges.subscribe(() => {
       const lastestOptions = this.configService.mapType(IdentityOptions);
       console.log('lastest options: ', lastestOptions);
