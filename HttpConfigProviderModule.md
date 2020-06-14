@@ -16,7 +16,7 @@ export class HttpConfigProviderModule {
 
 ```typescript
 import { ConfigModule } from '@dagonmetric/ng-config';
-import { HttpConfigProviderModule } from '@dagonmetric/ng-config/http-config-provider';
+import { HttpConfigProviderModule } from '@dagonmetric/ng-config/http-config';
 
 @NgModule({
   imports: [
@@ -32,4 +32,4 @@ import { HttpConfigProviderModule } from '@dagonmetric/ng-config/http-config-pro
 export class AppModule { }
 ```
 
-See [HttpConfigProviderModule](https://github.com/DagonMetric/ng-config/blob/master/modules/ng-config/http-config-provider/src/http-config-provider.module.ts) source file to learn more about implementation.
+See [HttpConfigProviderModule](https://github.com/DagonMetric/ng-config/blob/master/modules/ng-config/http-config/src/http-config-provider.module.ts) source file to learn more about implementation.
