@@ -32,8 +32,7 @@ import { HttpConfigProviderModule } from '@dagonmetric/ng-config/http-config';
 
     // ng-config modules
     ConfigModule.configure(true, {
-      debug: true,
-      optionsSuffix: 'Options'
+      debug: true
     }),
     HttpConfigProviderModule.configure({
         endpoint: '/api/v1/configuration'
@@ -71,7 +70,7 @@ export class AppComponent {
     console.log('value: ', configValue);
 
     // Get with options class
-    const appOptions = this.configService.mapType(AppOptions));
+    const appOptions = this.configService.mapType('app', AppOptions));
     console.log('appOptions: ', JSON.stringify(appOptions));
 
     // Call reload to get the fresh config values from providers
@@ -86,7 +85,7 @@ export class AppComponent {
       const latestValue = this.configService.getValue('key1'));
       console.log('latest value: ', latestValue);
 
-      const lastestOptions = this.configService.mapType(AppOptions));
+      const lastestOptions = this.configService.mapType('app', AppOptions));
       console.log('lastest appOptions: ', lastestOptions);
     });
   }

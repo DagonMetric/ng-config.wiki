@@ -25,8 +25,7 @@ import { ConfigModule } from '@dagonmetric/ng-config';
 
     // ng-config modules
     ConfigModule.configure(true, {
-      debug: true,
-      optionsSuffix: 'Options'
+      debug: true
     })
   ]
 })

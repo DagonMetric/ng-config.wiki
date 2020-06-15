@@ -41,9 +41,10 @@ export class ConfigService {
 
   /**
    * Use this method to map loaded configuration values to the instance of options class.
+   * @param key The config key string.
    * @param optionsClass The options class type to be mapped.
    */
-  mapType<T>(optionsClass: new () => T): T;
+  mapType<T>(key: string, optionsClass: new () => T): T;
 }
 ```
 
@@ -75,12 +76,12 @@ export class AppComponent {
     console.log('config value: ', configValue);
 
     // Get with options class type
-    const identityOptions = this.configService.mapType(IdentityOptions);
+    const identityOptions = this.configService.mapType('identity', IdentityOptions);
     console.log('identity options: ', identityOptions);
 
     // Value change detection
     this.configService.valueChanges.subscribe(() => {
-      const lastestOptions = this.configService.mapType(IdentityOptions);
+      const lastestOptions = this.configService.mapType('identity', IdentityOptions);
       console.log('lastest options: ', lastestOptions);
     });
 
